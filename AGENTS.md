@@ -1,6 +1,6 @@
 # Instructions for project agents
 
-Read [README.md](README.md) and [the product and design context](docs/PRODUCT_AND_DESIGN_CONTEXT.md) before work. It is the current shared project brief: purpose, requirements, conceptual diagrams, roadmap, and open questions. Check the current repository state and applicable instructions before making changes.
+Read [README.md](README.md), [the product and design context](docs/PRODUCT_AND_DESIGN_CONTEXT.md), and [the feature inventory](docs/FEATURE_INVENTORY.md) before work. It is the current shared project brief: purpose, requirements, conceptual diagrams, roadmap, and open questions. Check the current repository state and applicable instructions before making changes.
 
 ## Product direction
 
@@ -8,7 +8,7 @@ Protect the goal: help people with variable income and changing circumstances us
 
 ## Current phase
 
-Discovery and design. Gather the supplied sketches and context, refine requirements and diagrams with the user, then prepare low-fidelity mockups. A nonfunctional, non-stateful AI visual mockup follows; only then plan and build reviewed vertical slices. Do not invent a completed feature, verified integration, or design approval. The next step is to discuss the low-fidelity mockups and collaboratively prioritize requirements using MoSCoW; do not start an implementation or build mockups until asked.
+Discovery and design. Gather the supplied sketches and context, refine requirements and diagrams with the user, then prepare low-fidelity mockups. A nonfunctional, non-stateful AI visual mockup follows; only then plan and build reviewed vertical slices. Do not invent a completed feature, verified integration, or design approval. The owner has assigned initial MoSCoW priorities in the feature inventory; review remains ongoing. The next step is to discuss the low-fidelity mockups and continue reviewing priorities with the owner; do not start an implementation or build mockups until asked.
 
 ## Technology and scope
 

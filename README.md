@@ -56,6 +56,8 @@ Dashed links are aspirations or unresolved integrations. This is a conceptual di
 
 ## Design inputs
 
+Review the [feature inventory](docs/FEATURE_INVENTORY.md) to assign Must, Should, Could, or Won't priorities for the current design sprint.
+
 See [product and design context](docs/PRODUCT_AND_DESIGN_CONTEXT.md) for the full supplied handoff, including the agreed functional requirements, screen descriptions, data model, source sketches, and open questions.
 
 The user supplied hand-drawn dashboard and architecture concepts in the **Budget Dashboard Design** conversation. The user authorized publishing these design references. The available source images are [IMG_7129.png](https://chatgpt.com/library?file_id=libfile_b90b02fa759081918b7556eb3175ff0f&account_id=personal) and [IMG_7131.png](https://chatgpt.com/library?file_id=libfile_c262ed23abc48191a91a5b34093db9e6&account_id=personal). These links point to Library and may require access; the image files have not yet been added to GitHub. The handoff identifies the first as the dashboard, projections, and goals mockups, and the second as the infrastructure sketch. The owner has supplied WebP versions in chat: [page mockups](https://chatgpt.com/library?file_id=libfile_57e86beb8b2c8191a8f63dbd0590c386&account_id=personal) and [system sketch](https://chatgpt.com/library?file_id=libfile_ebd68ba92cc88191a71385f76427ded2&account_id=personal). Their binary files could not be transferred to this workspace; Library links may require access.

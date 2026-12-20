@@ -1,6 +1,6 @@
 # Dynamic Budgeting — Feature Inventory
 
-Status: **initial owner priorities recorded; review ongoing**. The owner assigned the priorities below for the current design sprint, with F65–F71 provisionally Should and open to reconsideration as Could. No Won't items have been selected. Some features were previously proposed rather than requested; the assigned priorities reflect the owner's latest choices. Won't means not in this sprint, not never. Features may depend on one another. Location alerts, account connectivity and background updates require feasibility and consent checks. The prior FR-01–FR-21 requirements remain in [the product handoff](PRODUCT_AND_DESIGN_CONTEXT.md).
+Status: **initial owner priorities recorded; review ongoing**. The owner assigned the priorities below for the current design sprint, with the owner's follow-up decisions incorporated. No Won't items have been selected. Some features were previously proposed rather than requested; the assigned priorities reflect the owner's latest choices. Won't means not in this sprint, not never. Features may depend on one another. Location alerts, account connectivity and background updates require feasibility and consent checks. The prior FR-01–FR-21 requirements remain in [the product handoff](PRODUCT_AND_DESIGN_CONTEXT.md).
 
 ## Financial overview
 
@@ -23,7 +23,7 @@ Status: **initial owner priorities recorded; review ongoing**. The owner assigne
 | F10 | Income status | Distinguish actual posted income from pending or projected income. | Should |
 | F11 | Obligation setup | Create and edit obligations such as rent, tithing, groceries, and contractual bills. | Must |
 | F12 | Recurring obligations | Record an obligation's amount, due date, and recurrence. | Must |
-| F13 | Percentage-based obligations | Calculate an obligation as a percentage of an eligible amount, such as tithing on take-home pay. | Should |
+| F13 | Percentage-based obligations | Calculate an obligation as a percentage of an eligible amount, such as tithing on take-home pay. | Must |
 | F14 | Obligation funding | Track how much of each obligation is funded and how much remains due. | Must |
 | F15 | Obligation-first funding | Reserve money for required obligations before distributing the remainder. | Must |
 | F16 | Funding shortfall | Show when available income cannot cover obligations so the user can make a decision; exact handling is undecided. | Must |
@@ -44,7 +44,7 @@ Status: **initial owner priorities recorded; review ongoing**. The owner assigne
 | F26 | Category balance carryover | Carry unused category funds into the next period. | Must |
 | F27 | Category reallocation | Move budgeted money between categories when plans change. | Must |
 | F28 | Reallocation impact | Show how a proposed category reallocation changes the affected balances before confirmation. | Could |
-| F29 | Overspending visibility | Show when a purchase or recorded expense leaves a category below zero. | Should |
+| F29 | Overspending visibility | Show when a purchase or recorded expense leaves a category below zero. | Must |
 
 ## Dynamic allocations
 
@@ -71,7 +71,7 @@ Status: **initial owner priorities recorded; review ongoing**. The owner assigne
 | F43 | Automatic phase advancement | Move to the next phase's goals and allocation rules once all current-phase goals are met. | Must |
 | F44 | Phase transition explanation | Show which benchmark was reached and how allocations will change. | Should |
 | F45 | Phase history | View previous phase changes. | Must |
-| F46 | Phase regression option | Support moving back a phase if a completed goal becomes unmet; exact conditions and effect on existing allocations remain to be decided. | Must |
+| F46 | Phase regression option | Move back a phase when balances in user-assigned accounts fall below their required thresholds; ChatGPT should help communicate this. Timing, thresholds, and effects on previous allocations remain to be defined. | Must |
 | F47 | One-month buffer goal | Support a goal for building one month of expenses ahead. | Must |
 | F48 | Emergency reserve goal | Support a goal based on a configurable number of months of eligible expenses. | Must |
 
@@ -105,12 +105,12 @@ Status: **initial owner priorities recorded; review ongoing**. The owner assigne
 
 | ID | Feature | Purpose | Sprint priority |
 | --- | --- | --- | --- |
-| F65 | Income forecast | Estimate future income using assumptions about work and pay. | Should |
+| F65 | Income forecast | Estimate future income using assumptions about work and pay. | Must |
 | F66 | Expense forecast | Estimate future expenses using planned obligations and spending. | Should |
 | F67 | Income versus expenses chart | View income and expenses over time. | Should |
-| F68 | Net worth projection | View a projected net worth trajectory over time. | Should |
+| F68 | Net worth projection | View a projected net worth trajectory over time. | Could |
 | F69 | Actual versus projected values | Clearly distinguish historical actuals from estimates and display assumptions. | Should |
-| F70 | Budget scenario comparison | Explore how an income or spending change may affect the plan; proposed for consideration. | Should |
+| F70 | Budget scenario comparison | Explore how an income or spending change may affect the plan; proposed for consideration. | Could |
 | F71 | Spending comparisons | Compare spending categories across periods to understand patterns; proposed from prior budgeting discussions. | Should |
 
 ## Notifications and proactive guidance
@@ -137,15 +137,13 @@ Status: **initial owner priorities recorded; review ongoing**. The owner assigne
 
 ## Scope and open decisions
 
-The first target is a simple local application using Node.js, Express, EJS, Knex and PostgreSQL. The owner has assigned initial design-sprint priorities; this does not change the current design-only phase or imply that functionality is implemented. Exact shortfall rules, percentage remainders, phase-transition timing, any phase regression, integration approach, the detailed phase-regression rules, and whether F65–F71 should remain Should or become Could remain open. The user's preferred ChatGPT account integration and location alerts are not assumed feasible. Financial moves and investment trades are not implied by a budget allocation.
+The first target is a simple local application using Node.js, Express, EJS, Knex and PostgreSQL. The owner has assigned initial design-sprint priorities; this does not change the current design-only phase or imply that functionality is implemented. Exact shortfall rules, percentage remainders, transition timing, account thresholds, treatment of existing allocations, and the integration approach remain open. The user's preferred ChatGPT account integration and location alerts are not assumed feasible. Financial moves and investment trades are not implied by a budget allocation.
 
 ## Priority review notes
 
-- **Must:** 56 features; **Should:** 20; **Could:** 7; **Won't:** 0. All listed features are assigned. F72 was removed earlier as a duplicate of F42; IDs are intentionally not renumbered.
-- F65–F71 are initially Should, pending the owner's review of whether some should be Could.
-- F05 category status is Must, while F29 overspending visibility is Should; clarify whether F05 includes a negative-balance indicator before treating these as independently scoped.
-- F08–F09 are Must, while F10 and detailed forecasts F65–F66 are Should; clarify the minimum income estimates needed to satisfy F09.
-- F13 percentage-based obligations is Should even though the owner's personal model includes tithing calculated from take-home pay. A manual amount could be considered as an interim workflow, subject to owner approval.
-- F60 ChatGPT-mediated account data is Must as a product objective, but the integration and authorization are unverified. F61–F63 depend on a usable data source; no fallback has been selected.
-- F46 phase regression is Must; trigger, timing, and treatment of existing allocations need the owner's decision.
-- F43 automatic phase advancement is Must while its explanation F44 is Should and notification F42 is Could. Define the minimum clarity and control needed for a safe transition.
+- **Must:** 59 features; **Should:** 15; **Could:** 9; **Won't:** 0. F72 was removed as a duplicate of F42; IDs are not renumbered.
+- The owner chose Must when features overlap with a Must. F29 overlaps F05, and F65's income forecasting overlaps F09's income estimation, so both are Must. F13 percentage-based obligations is also Must.
+- F66, F67, F69 and F71 remain Should; the more detailed net worth projection (F68) and scenario comparison (F70) are Could. Must F65 still requires only enough forecasting to support the income estimates in F09; its level of detail remains open.
+- F46 phase regression should use user-assigned accounts and their required thresholds; ChatGPT should help communicate it. Threshold definition, timing, and treatment of existing allocations remain open.
+- The owner envisions ChatGPT communicating with the local budget database and updating it using available information. The actual authorized connection, data sources, validation, and write mechanism remain unverified. The application retains deterministic calculations and user approval for consequential actions (F64).
+- F43 automatic phase advancement is Must, while a dedicated explanation (F44) is Should and goal notification (F42) is Could. Define the minimum clarity and control needed for a safe transition.

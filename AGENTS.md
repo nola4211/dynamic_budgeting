@@ -10,6 +10,10 @@ Protect the goal: help people with variable income and changing circumstances us
 
 Discovery and design. Gather the supplied sketches and context, refine requirements and diagrams with the user, then prepare low-fidelity mockups. A nonfunctional, non-stateful AI visual mockup follows; only then plan and build reviewed vertical slices. Do not invent a completed feature, selected stack, integration, or design approval.
 
+## Local workspace
+
+Use the `Code base` folder inside the Dynamic Budgeting Apps project folder for the local repository and application code. Verify that it is a Git checkout and check its status and remote before changes; if it is not connected, report that and do not assume files are synchronized. The user has authorized publishing the supplied project design sketches and their references.
+
 ## Working practices
 
 - Preserve user work, inspect changes before editing, and use Git history for code changes. Keep README accurate when behavior, design decisions, architecture, or project status changes. Update these instructions when team practices or the roadmap materially change; avoid empty daily edits.

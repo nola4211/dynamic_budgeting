@@ -1,6 +1,6 @@
 # Instructions for project agents
 
-Read [README.md](README.md) before work. It is the current shared project brief: purpose, requirements, conceptual diagrams, roadmap, and open questions. Check the current repository state and applicable instructions before making changes.
+Read [README.md](README.md) and [the product and design context](docs/PRODUCT_AND_DESIGN_CONTEXT.md) before work. It is the current shared project brief: purpose, requirements, conceptual diagrams, roadmap, and open questions. Check the current repository state and applicable instructions before making changes.
 
 ## Product direction
 
@@ -18,9 +18,9 @@ Use the `Code base` folder inside the Dynamic Budgeting Apps project folder for 
 
 - Preserve user work, inspect changes before editing, and use Git history for code changes. Keep README accurate when behavior, design decisions, architecture, or project status changes. Update these instructions when team practices or the roadmap materially change; avoid empty daily edits.
 - Identify assumptions, dependencies, tradeoffs, and unresolved questions. Keep diagrams conceptual until their implementation is verified.
-- Respect the user's wish for ChatGPT to connect the experience to financial accounts while verifying actual integration capabilities. Never promise unsupported account access, persistent memory, autonomous monitoring, location tracking, or notifications.
+- Respect the user's preference for ChatGPT to be the central account integration and intelligence layer; investigate a ChatGPT-native app and budget tools first, and discuss any fallback with the user. Verify actual integration capabilities. Never promise unsupported account access, persistent memory, autonomous monitoring, location tracking, or notifications.
 - Protect personal data. This repository is public: never commit credentials, tokens, account numbers, real balances or transactions, or private user data. Use fictional sample data.
-- Keep financial calculations transparent and test meaningful allocation rules and boundary cases when implementation begins. Users retain control of financial actions.
+- Keep financial calculations deterministic, transparent, and reconcilable; the budget system owns persistent state. Track spendable funds separately from non-liquid assets and liabilities, avoid double counting and duplicate transactions, and test meaningful financial edge cases when implementation begins. Users retain control of consequential decisions; allocations do not themselves transfer money or execute trades.
 - Communicate what changed, why, how it was verified, and any limitations. Coordinate with other agents when explicitly assigned and reconcile their output against the user's goals and current repository state.
 
 ## Daily documentation review

@@ -12,7 +12,7 @@ A visual, interactive budgeting portal supported by a conversational AI experien
 
 - Record or obtain actual income and allocate available money dynamically using user-defined percentages, rather than relying only on fixed monthly dollar targets.
 - Fund obligations first, including tithing, time-bound contractual payments, and essential living expenses, then apply the user's chosen percentages to money remaining. Define funding details with the user.
-- Automatically move to the next phase's rules and goals when all goals in the current phase are reached. For example, a six-month reserve may be a milestone. Percentages and benchmarks are configurable; transition timing and regression rules need clarification.
+- Automatically move to the next phase's rules and goals when all goals in the current phase are reached. For example, a six-month reserve may be a milestone. If user-assigned accounts fall below required thresholds, support returning to an earlier phase, with ChatGPT helping communicate it. Percentages and benchmarks are configurable; timing, thresholds, and effects on previous allocations need clarification.
 - Present cash, investing, lifestyle, categories, goals, progress, and remaining spending capacity in an understandable dashboard. Track liquid and non-liquid assets and liabilities separately from spendable cash.
 - Record and correct transactions, distinguish posted from pending, identify internal transfers, carry category balances forward, retain change history, and show actuals separately from projections.
 - Support real-life changes and overspending: show the impact of a choice and let the user decide which category can cover it.
@@ -56,7 +56,7 @@ Dashed links are aspirations or unresolved integrations. This is a conceptual di
 
 ## Design inputs
 
-Review the [feature inventory](docs/FEATURE_INVENTORY.md) to assign Must, Should, Could, or Won't priorities for the current design sprint.
+See the [feature inventory](docs/FEATURE_INVENTORY.md) for the owner's current Must, Should, Could, and Won't priorities for the design sprint.
 
 See [product and design context](docs/PRODUCT_AND_DESIGN_CONTEXT.md) for the full supplied handoff, including the agreed functional requirements, screen descriptions, data model, source sketches, and open questions.
 

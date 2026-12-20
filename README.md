@@ -1,2 +1,78 @@
-# dynamic_budgeting
-This is a budeting app designed for people with a a variable income and hourly wages.
+# Dynamic Budgeting
+
+A budgeting app for people whose income and real lives change. Traditional fixed-dollar budgets can become unrealistic when work hours, pay, opportunities, or unexpected expenses change. The goal is to help users make informed tradeoffs and stay engaged with a flexible plan instead of abandoning it when life changes.
+
+**Status:** discovery and design. No application has been built in this repository. This document records the current vision and open questions, not a finished technical specification.
+
+## Product vision
+
+A visual, interactive budgeting portal supported by a conversational AI experience. The user can understand their current position, explore choices, and adjust a plan that responds to actual income, obligations, spending, and progress toward goals. The user wants ChatGPT to serve as the connection to their accounts and the system, ideally presenting one integration to the portal. Whether that architecture is technically possible and reliable remains to be validated.
+
+## Desired behavior
+
+- Record or obtain actual income and allocate available money dynamically using user-defined percentages, rather than relying only on fixed monthly dollar targets.
+- Fund obligations first, including tithing and time-bound contractual payments, then apply the user's chosen percentages to money remaining. Define which essentials count as obligations with the user.
+- Change allocation percentages when user-defined milestones are reached; for example, a cash reserve reaching six months of eligible expenses can trigger a different allocation phase. These example percentages are configurable, not universal rules.
+- Present cash, investing, lifestyle, categories, goals, progress, and remaining spending capacity in an understandable dashboard.
+- Support real-life changes and overspending: show the impact of a choice and let the user decide which category can cover it.
+- Explore contextual alerts, such as warning a user near a restaurant when the eating-out category is empty and suggesting a transfer between categories. Location access, timeliness, consent, and platform support are unresolved; this is an idea, not an implemented capability.
+- Keep gift spending separate from dates and personal fun when configured by the user. Respect the user's own priorities rather than hard-coding personal amounts.
+- Make financial information, calculations, assumptions, and the source and freshness of account data understandable; seek user confirmation for consequential actions.
+
+## Budget flow (concept)
+
+```mermaid
+flowchart TD
+    A[Actual available income] --> B[Fund user-defined obligations]
+    B --> C[Calculate remaining amount]
+    C --> D[Apply current phase percentages]
+    D --> E[Cash and reserves]
+    D --> F[Investing]
+    D --> G[Lifestyle categories]
+    E --> H[Check milestone rules]
+    H --> I[Adjust future allocation phase]
+    G --> J[Review spending and tradeoffs]
+```
+
+Rules for shortfalls, allocation timing, percentage totals, reserve calculations, category transfers, and when a phase change takes effect need design and testing. One illustrative earlier allocation, 45% cash, 35% investing, and 20% lifestyle, totals 100%; different phases and real user settings must be explicitly defined. Other previously discussed example allocations do not always total 100%, so the unassigned remainder needs a deliberate rule.
+
+## Conceptual system and infrastructure
+
+```mermaid
+flowchart TD
+    U[User] --> P[Visual budget portal]
+    U --> C[Conversational assistant]
+    P <--> S[Budget application services]
+    C <-. desired integration .-> S
+    C <-. desired account access .-> A[Financial data sources]
+    S <--> D[Budget and settings data]
+    S -. possible alerts .-> N[Notification service]
+    N -. optional context .-> L[Device location]
+```
+
+Dashed links are aspirations or unresolved integrations. This is a conceptual diagram, not a deployment plan. The AI service is not assumed to provide persistent storage, background execution, account connectivity, location access, or a secure API until verified. Decide data ownership, integration methods, permissions, privacy, security, hosting, reliability, and notification support before implementation. Financial sources, application backend, and AI may require separate integrations even if the user experience feels unified.
+
+## Design inputs
+
+The user supplied hand-drawn dashboard and architecture concepts in the **Budget Dashboard Design** conversation. The original sketches need to be gathered, reviewed, and labeled with the user before the design set can be considered complete. Private source materials should not be published in this public repository without explicit permission.
+
+## Delivery roadmap
+
+1. **Discovery and architecture:** consolidate sketches, user journeys, requirements, diagrams, constraints, and open decisions with the user.
+2. **Low-fidelity mockups:** map the key screens and flows using the supplied sketches; review and refine together.
+3. **AI-generated visual mockup:** create a nonfunctional, non-stateful representation with sample data to explore the experience.
+4. **Vertical slices:** agree on small end-to-end capabilities and implement, test, and review each slice until a working system emerges. Do not assume a technology stack or integrations before decisions are made.
+
+## Questions to resolve
+
+- Which sketches and screens are authoritative, and what important context is missing from the earlier conversation?
+- Which obligations and categories are mandatory versus configurable? What happens when income cannot cover obligations?
+- What counts toward each milestone, how are percentage remainders handled, and when are phase changes applied?
+- What is the source of truth for balances, transactions, allocations, and user decisions? How are stale or inconsistent sources handled?
+- What account and AI integrations can actually support the desired experience? What permissions, consent, security, and data retention are appropriate?
+- What devices and platforms should the app support, and is location-based notification technically and personally acceptable?
+- What should be included in the first low-fidelity screen set and eventual first vertical slice?
+
+## Project management and documentation
+
+[AGENTS.md](AGENTS.md) guides contributors and agents. Record meaningful decisions and changes here as the project evolves; Git history is the record of code changes. Do not present ideas, mockups, or unverified integrations as completed functionality. This public repository must not contain account details, real transactions, credentials, or other sensitive personal data.

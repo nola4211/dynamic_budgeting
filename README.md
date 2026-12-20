@@ -71,7 +71,7 @@ The user supplied hand-drawn dashboard and architecture concepts in the **Budget
 
 ## Questions to resolve
 
-- Review the supplied dashboard, projections, goals, and infrastructure sketches with the user, and prioritize requirements using MoSCoW for the design sprint.
+- Review the supplied dashboard, projections, goals, and infrastructure sketches with the user, and continue reviewing the initial MoSCoW priorities recorded in the feature inventory.
 - How are obligations and essentials funded across irregular paychecks? What happens when income cannot cover them?
 - What counts toward each milestone, how are percentage remainders handled, and when are phase changes applied?
 - What is the source of truth for balances, transactions, allocations, and user decisions? How are stale or inconsistent sources handled?

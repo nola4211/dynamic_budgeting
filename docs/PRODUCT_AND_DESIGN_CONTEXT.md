@@ -8,7 +8,7 @@
 
 The owner wants the app and PostgreSQL to run locally on their laptop. Use Node.js, Express, EJS, plain HTML/CSS, Knex and PostgreSQL; EJS is preferred over React for familiarity. Keep code straightforward and feature scope centered on the main budgeting problem. GitHub provides version control. Supabase and hosted deployment are possibilities for a later migration, not the present goal. This technology direction does not mean the environment or application has been configured.
 
-Current work is discovery and discussion of low-fidelity mockups based on the supplied sketches. The owner wants to collaboratively review the existing system requirements and classify them using MoSCoW (must, should, could, and won't for this design sprint). These priorities are not assigned yet. Do not build the app, functional prototype, or new mockups until requested. The later sequence remains a nonfunctional AI visual mockup followed by functional vertical slices.
+Current work is discovery and discussion of low-fidelity mockups based on the supplied sketches. The owner wants to collaboratively review the existing system requirements and classify them using MoSCoW (must, should, could, and won't for this design sprint). Initial priorities and subsequent owner decisions are recorded in [the feature inventory](FEATURE_INVENTORY.md). Do not build the app, functional prototype, or new mockups until requested. The later sequence remains a nonfunctional AI visual mockup followed by functional vertical slices.
 
 The owner has supplied [page sketches](https://chatgpt.com/library?file_id=libfile_57e86beb8b2c8191a8f63dbd0590c386&account_id=personal) and a [system diagram](https://chatgpt.com/library?file_id=libfile_ebd68ba92cc88191a71385f76427ded2&account_id=personal). The visual design sketches are low fidelity; the technical arrows describe intent, not a verified integration. The image binaries are not yet stored in the repository because attachment transfer failed; the Library references may require access.
 
@@ -58,7 +58,7 @@ The written proposal also gives 45/35/20 as an initial allocation example. The s
 
 Example with $500 residual income and phase 0: $225 cash, $175 investing, $100 lifestyle. The allocation engine performs exact arithmetic and handles rounding deterministically. Allocating a category does not by itself execute a bank transfer or an investment trade.
 
-**Possible improvement (not yet approved as a rule):** Revert to an earlier phase if a completed protection goal later becomes unmet (e.g., emergency reserves are spent). Confirm how regression, phase changes, and already allocated funds are handled.
+**Owner decision:** Revert to an earlier phase when balances in assigned accounts fall below required thresholds. ChatGPT should help communicate this. Define the thresholds, timing, and treatment of existing allocations with the owner.
 
 ## 5. Functional requirements
 The owner agreed to the previously proposed additional functional requirements. The following combines them with original requirements.
@@ -151,6 +151,8 @@ The diagram intentionally expresses the target architecture rather than a claim 
 | Persistent database | Accounts and transactions (synced records), categories, allocation ledger, obligations, goals, phases, rules, preferences, financial and decision history. |
 | Notification/scheduling layer | Goal alerts, overspending guidance and potential opt-in contextual alerts; background invocation and freshness need validation. |
 
+The owner envisions ChatGPT communicating with the local budget database and updating it with known financial information. This is a design goal; test authorized access, data provenance, validation, write controls, and the actual connection before assuming it works. Budget calculations remain deterministic and consequential actions require user confirmation.
+
 ### Critical architecture distinction
 Connecting a standalone application to the OpenAI API does NOT automatically grant it access to a user's existing financial connections inside ChatGPT. API tools may require separate authorization. This is the central technical feasibility question.
 
@@ -208,7 +210,7 @@ The motivating personal workflow includes:
 1. Validate the preferred ChatGPT integration end-to-end with authorized test data; check whether the financial connector can return sufficient structured records and whether the custom app can receive them.
 2. Determine how the local portal and ChatGPT integration can work together, the data-sync cadence, and whether proactive location-based alerts are actually supportable.
 3. Define exact obligation-funding rules across irregular paychecks, overdue obligations, reserve horizons, and zero/negative residual income.
-4. Finalize phases, allocation percentages, subcategory rules, exact goal definitions, and whether phase regression is allowed.
+4. Finalize phases, allocation percentages, subcategory rules, exact goal definitions, and account thresholds and timing for phase regression.
 5. Decide carryover, overspending, reallocations, goal-reserve restrictions, phase-transition timing, and how much discretion AI has.
 6. Define transaction statuses, account matching, transfer and credit-card payment handling, historical corrections, and reconciliation.
 7. Define projection assumptions and actual-vs-forecast presentation.

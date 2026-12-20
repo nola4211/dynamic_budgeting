@@ -4,6 +4,14 @@
 **Status:** Discovery / low-fidelity design; architecture feasibility not yet validated
 **Repository:** https://github.com/nola4211/dynamic_budgeting
 
+## Current local-first decisions and sprint direction
+
+The owner wants the app and PostgreSQL to run locally on their laptop. Use Node.js, Express, EJS, plain HTML/CSS, Knex and PostgreSQL; EJS is preferred over React for familiarity. Keep code straightforward and feature scope centered on the main budgeting problem. GitHub provides version control. Supabase and hosted deployment are possibilities for a later migration, not the present goal. This technology direction does not mean the environment or application has been configured.
+
+Current work is discovery and discussion of low-fidelity mockups based on the supplied sketches. The owner wants to collaboratively review the existing system requirements and classify them using MoSCoW (must, should, could, and won't for this design sprint). These priorities are not assigned yet. Do not build the app, functional prototype, or new mockups until requested. The later sequence remains a nonfunctional AI visual mockup followed by functional vertical slices.
+
+The owner has supplied [page sketches](https://chatgpt.com/library?file_id=libfile_57e86beb8b2c8191a8f63dbd0590c386&account_id=personal) and a [system diagram](https://chatgpt.com/library?file_id=libfile_ebd68ba92cc88191a71385f76427ded2&account_id=personal). The visual design sketches are low fidelity; the technical arrows describe intent, not a verified integration. The image binaries are not yet stored in the repository because attachment transfer failed; the Library references may require access.
+
 ## 1. Instructions to the receiving agent
 Use this document and the two original sketches as design context. Preserve the owner's purpose and decisions; do not substitute a conventional fixed-dollar budgeting application. Separate confirmed requirements, proposed implementation choices and unresolved questions. Ask before finalizing ambiguous business rules. Keep project documentation aligned with the repository's README and AGENTS.md; this handoff is design context, not a verified snapshot of the codebase. Do not assume any financial account credentials, current balances, or real transaction data are included here.
 
@@ -146,12 +154,12 @@ The diagram intentionally expresses the target architecture rather than a claim 
 ### Critical architecture distinction
 Connecting a standalone application to the OpenAI API does NOT automatically grant it access to a user's existing financial connections inside ChatGPT. API tools may require separate authorization. This is the central technical feasibility question.
 
-Investigate a ChatGPT-native app/plugin backed by an MCP (Model Context Protocol) server first:
+Earlier handoff suggested investigating a ChatGPT-native app/plugin backed by an MCP server. The owner's newer direction is a locally hosted Node/Express/EJS application and local PostgreSQL; investigate whether any ChatGPT-native tools can support that architecture, without assuming a ChatGPT-native UI replaces the local app:
 - ChatGPT invokes budget-system tools to read/write budget data and display an interactive dashboard.
 - ChatGPT may use its existing connected tools in its own conversation context, subject to actual permissions and supported workflows.
 - Test whether the financial connector and custom budget tools can be used together to retrieve verified data and deliver structured transaction/account data to the budget database.
 - If that cannot be supported reliably, discuss a fallback with the owner rather than silently introducing separate bank integrations. A standalone API-based app with appropriately authorized data sources is a possible fallback, not the preferred architecture.
-- A ChatGPT-native UI and a persistent standalone portal are distinct options. The final interface location is not yet decided.
+- The immediate direction is a local browser-based app; any additional ChatGPT-native interface remains an open future option.
 
 References from prior research:
 - https://help.openai.com/en/articles/11487775-connectors-in-chatgpt
@@ -198,7 +206,7 @@ The motivating personal workflow includes:
 
 ## 11. Open decisions and next steps
 1. Validate the preferred ChatGPT integration end-to-end with authorized test data; check whether the financial connector can return sufficient structured records and whether the custom app can receive them.
-2. Decide standalone portal vs ChatGPT-native dashboard (or both), data-sync cadence, and whether proactive location-based alerts are actually supportable.
+2. Determine how the local portal and ChatGPT integration can work together, the data-sync cadence, and whether proactive location-based alerts are actually supportable.
 3. Define exact obligation-funding rules across irregular paychecks, overdue obligations, reserve horizons, and zero/negative residual income.
 4. Finalize phases, allocation percentages, subcategory rules, exact goal definitions, and whether phase regression is allowed.
 5. Decide carryover, overspending, reallocations, goal-reserve restrictions, phase-transition timing, and how much discretion AI has.
@@ -211,4 +219,4 @@ The motivating personal workflow includes:
 - [IMG_7129.png](https://chatgpt.com/library?file_id=libfile_b90b02fa759081918b7556eb3175ff0f&account_id=personal) — Original handwritten dashboard, chat, navigation, projections and goals/phase mockups. Orientation unchanged.
 - [IMG_7131.png](https://chatgpt.com/library?file_id=libfile_c262ed23abc48191a91a5b34093db9e6&account_id=personal) — Original handwritten system/infrastructure diagram.
 
-Original images are not yet stored in this repository; Library links may require access. The owner will provide the image files later. The text consolidates the design conversation and agreed functional requirements; proposed implementation choices and illustrative numbers are labeled rather than treated as final.
+The owner has supplied WebP versions, referenced above. Image binaries are not yet stored in this repository because transfer failed; Library links may require access. The text consolidates the design conversation and agreed functional requirements; proposed implementation choices and illustrative numbers are labeled rather than treated as final.

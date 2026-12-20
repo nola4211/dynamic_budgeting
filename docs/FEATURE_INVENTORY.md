@@ -117,7 +117,6 @@ Status: **unprioritized**. This is the complete candidate inventory drawn from t
 
 | ID | Feature | Purpose | Sprint priority |
 | --- | --- | --- | --- |
-| F72 | Goal alerts | Receive an alert when a goal or benchmark is reached. | Unassigned |
 | F73 | Overspending alert | Receive a warning when a category is empty or overspent. | Unassigned |
 | F74 | Location-based spending warning | If opted in and technically supported, warn near a merchant when a relevant category has no funds. | Unassigned |
 | F75 | Reallocation suggestion with alert | Show categories that may cover a proposed expense when a warning is presented. | Unassigned |

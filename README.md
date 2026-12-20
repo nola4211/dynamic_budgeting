@@ -54,7 +54,7 @@ Dashed links are aspirations or unresolved integrations. This is a conceptual di
 
 ## Design inputs
 
-The user supplied hand-drawn dashboard and architecture concepts in the **Budget Dashboard Design** conversation. The original sketches need to be gathered, reviewed, and labeled with the user before the design set can be considered complete. Private source materials should not be published in this public repository without explicit permission.
+The user supplied hand-drawn dashboard and architecture concepts in the **Budget Dashboard Design** conversation. The user authorized publishing these design references. The available source images are [IMG_7129.png](https://chatgpt.com/library?file_id=libfile_b90b02fa759081918b7556eb3175ff0f&account_id=personal) and [IMG_7131.png](https://chatgpt.com/library?file_id=libfile_c262ed23abc48191a91a5b34093db9e6&account_id=personal). These links point to Library and may require access; the image files have not yet been added to GitHub. Confirm their relationship to the original conversation and gather any missing sketches.
 
 ## Delivery roadmap
 
@@ -76,3 +76,7 @@ The user supplied hand-drawn dashboard and architecture concepts in the **Budget
 ## Project management and documentation
 
 [AGENTS.md](AGENTS.md) guides contributors and agents. Record meaningful decisions and changes here as the project evolves; Git history is the record of code changes. Do not present ideas, mockups, or unverified integrations as completed functionality. This public repository must not contain account details, real transactions, credentials, or other sensitive personal data.
+
+## Local workspace
+
+The `Code base` folder inside the Dynamic Budgeting Apps project folder is the designated local location for the repository and future application code. The current environment could not clone GitHub due to network/DNS restrictions; until a checkout is established, local files are copies and are not automatically synchronized or version controlled. GitHub remains the repository source of truth.

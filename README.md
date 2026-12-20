@@ -13,7 +13,8 @@ A visual, interactive budgeting portal supported by a conversational AI experien
 - Record or obtain actual income and allocate available money dynamically using user-defined percentages, rather than relying only on fixed monthly dollar targets.
 - Fund obligations first, including tithing, time-bound contractual payments, and essential living expenses, then apply the user's chosen percentages to money remaining. Define funding details with the user.
 - Automatically move to the next phase's rules and goals when all goals in the current phase are reached. For example, a six-month reserve may be a milestone. Percentages and benchmarks are configurable; transition timing and regression rules need clarification.
-- Present cash, investing, lifestyle, categories, goals, progress, and remaining spending capacity in an understandable dashboard. Track liquid and non-liquid assets and liabilities separately from spendable cash.\n- Record and correct transactions, distinguish posted from pending, identify internal transfers, carry category balances forward, retain change history, and show actuals separately from projections.
+- Present cash, investing, lifestyle, categories, goals, progress, and remaining spending capacity in an understandable dashboard. Track liquid and non-liquid assets and liabilities separately from spendable cash.
+- Record and correct transactions, distinguish posted from pending, identify internal transfers, carry category balances forward, retain change history, and show actuals separately from projections.
 - Support real-life changes and overspending: show the impact of a choice and let the user decide which category can cover it.
 - Explore contextual alerts, such as warning a user near a restaurant when the eating-out category is empty and suggesting a transfer between categories. Location access, timeliness, consent, and platform support are unresolved; this is an idea, not an implemented capability.
 - Keep gift spending separate from dates and personal fun when configured by the user. Respect the user's own priorities rather than hard-coding personal amounts.
@@ -36,35 +37,39 @@ flowchart TD
 
 Rules for shortfalls, allocation timing, percentage totals, reserve calculations, category transfers, and when a phase change takes effect need design and testing. One illustrative earlier allocation, 45% cash, 35% investing, and 20% lifestyle, totals 100%; different phases and real user settings must be explicitly defined. Other previously discussed example allocations do not always total 100%, so the unassigned remainder needs a deliberate rule.
 
+## Local technology direction
+
+The first working version is intended to run on the owner's laptop: Node.js, Express, EJS templates, HTML/CSS, Knex, and local PostgreSQL. EJS is preferred for familiarity; React is an option, not required. Use straightforward JavaScript and keep the design focused on the core purpose. GitHub provides version control. A future migration to Supabase or online hosting is only a possibility; it is outside the current work.
+
 ## Conceptual system and infrastructure
 
 ```mermaid
 flowchart TD
     U[User] <--> B[Budget system and dashboard]
-    B <--> D[Persistent budget data]
+    B <--> D[Local PostgreSQL via Knex]
     B <-. desired single integration .-> C[ChatGPT integration layer]
     C <-. authorized financial tools .-> F[Financial accounts]
     B -. optional .-> N[Notifications and location]
 ```
 
-Dashed links are aspirations or unresolved integrations. This is a conceptual diagram, not a deployment plan. The AI service is not assumed to provide persistent storage, background execution, account connectivity, location access, or a secure API until verified. Decide data ownership, integration methods, permissions, privacy, security, hosting, reliability, and notification support before implementation. The budget system owns persistent state and deterministic calculations. A standalone OpenAI API connection does not automatically provide access to financial connections in ChatGPT. Investigate a ChatGPT-native app and budget tools first; discuss alternatives with the user if the preferred approach is unsupported.
+Dashed links are aspirations or unresolved integrations. This is a conceptual diagram, not a deployment plan. The AI service is not assumed to provide persistent storage, background execution, account connectivity, location access, or a secure API until verified. The intended application and database run on the laptop; specific integration methods, permissions, privacy, security, reliability, and notification support still need decisions. The budget system owns persistent state and deterministic calculations. A standalone OpenAI API connection does not automatically provide access to financial connections in ChatGPT. Investigate a ChatGPT-native app and budget tools first; discuss alternatives with the user if the preferred approach is unsupported.
 
 ## Design inputs
 
 See [product and design context](docs/PRODUCT_AND_DESIGN_CONTEXT.md) for the full supplied handoff, including the agreed functional requirements, screen descriptions, data model, source sketches, and open questions.
 
-The user supplied hand-drawn dashboard and architecture concepts in the **Budget Dashboard Design** conversation. The user authorized publishing these design references. The available source images are [IMG_7129.png](https://chatgpt.com/library?file_id=libfile_b90b02fa759081918b7556eb3175ff0f&account_id=personal) and [IMG_7131.png](https://chatgpt.com/library?file_id=libfile_c262ed23abc48191a91a5b34093db9e6&account_id=personal). These links point to Library and may require access; the image files have not yet been added to GitHub. The handoff identifies the first as the dashboard, projections, and goals mockups, and the second as the infrastructure sketch. The user will provide the original images later.
+The user supplied hand-drawn dashboard and architecture concepts in the **Budget Dashboard Design** conversation. The user authorized publishing these design references. The available source images are [IMG_7129.png](https://chatgpt.com/library?file_id=libfile_b90b02fa759081918b7556eb3175ff0f&account_id=personal) and [IMG_7131.png](https://chatgpt.com/library?file_id=libfile_c262ed23abc48191a91a5b34093db9e6&account_id=personal). These links point to Library and may require access; the image files have not yet been added to GitHub. The handoff identifies the first as the dashboard, projections, and goals mockups, and the second as the infrastructure sketch. The owner has supplied WebP versions in chat: [page mockups](https://chatgpt.com/library?file_id=libfile_57e86beb8b2c8191a8f63dbd0590c386&account_id=personal) and [system sketch](https://chatgpt.com/library?file_id=libfile_ebd68ba92cc88191a71385f76427ded2&account_id=personal). Their binary files could not be transferred to this workspace; Library links may require access.
 
 ## Delivery roadmap
 
 1. **Discovery and architecture:** consolidate sketches, user journeys, requirements, diagrams, constraints, and open decisions with the user.
 2. **Low-fidelity mockups:** map the key screens and flows using the supplied sketches; review and refine together.
 3. **AI-generated visual mockup:** create a nonfunctional, non-stateful representation with sample data to explore the experience.
-4. **Vertical slices:** agree on small end-to-end capabilities and implement, test, and review each slice until a working system emerges. Do not assume a technology stack or integrations before decisions are made.
+4. **Vertical slices:** agree on small end-to-end capabilities and implement, test, and review each slice until a working system emerges. Use the local-first stack described above; validate integrations before committing to them.
 
 ## Questions to resolve
 
-- Review the dashboard, projections, goals, and infrastructure sketches with the user once the original images are provided.
+- Review the supplied dashboard, projections, goals, and infrastructure sketches with the user, and prioritize requirements using MoSCoW for the design sprint.
 - How are obligations and essentials funded across irregular paychecks? What happens when income cannot cover them?
 - What counts toward each milestone, how are percentage remainders handled, and when are phase changes applied?
 - What is the source of truth for balances, transactions, allocations, and user decisions? How are stale or inconsistent sources handled?

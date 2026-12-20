@@ -54,6 +54,8 @@ Dashed links are aspirations or unresolved integrations. This is a conceptual di
 
 ## Design inputs
 
+See [product and design context](docs/PRODUCT_AND_DESIGN_CONTEXT.md) for the available conversation context, allocation examples, user journeys, source sketches, and open questions.
+
 The user supplied hand-drawn dashboard and architecture concepts in the **Budget Dashboard Design** conversation. The user authorized publishing these design references. The available source images are [IMG_7129.png](https://chatgpt.com/library?file_id=libfile_b90b02fa759081918b7556eb3175ff0f&account_id=personal) and [IMG_7131.png](https://chatgpt.com/library?file_id=libfile_c262ed23abc48191a91a5b34093db9e6&account_id=personal). These links point to Library and may require access; the image files have not yet been added to GitHub. Confirm their relationship to the original conversation and gather any missing sketches.
 
 ## Delivery roadmap
